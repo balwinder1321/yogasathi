@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="YogaSathi — Transform your life with just 15 minutes of beginner-friendly yoga daily. Designed for homemakers, elderly, and families." />
+  <meta name="keywords" content="yoga, beginner yoga, daily yoga, homemaker yoga, stress relief, mindfulness" />
+  <meta name="author" content="Sardar Balwinder Singh" />
+  <meta property="og:title" content="YogaSathi — Your Daily Yoga Companion" />
+  <meta property="og:description" content="Simple daily yoga for beginners, homemakers, and families." />
+  <title>YogaSathi — Your Daily Yoga Companion</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- ── Page Loader ─────────────────────────────────────── -->
+<div id="pageLoader" class="page-loader">
+  <img class="loader-logo" src="assets/images/logo.jpg" alt="YogaSathi Logo" style="border-radius:50%;width:140px;height:140px;object-fit:cover;box-shadow:var(--shadow-green);">
+  <p style="font-size:1.2rem;font-weight:700;color:var(--text-dark);margin-bottom:1rem">YogaSathi</p>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted)">Preparing your practice...</p>
+</div>
+
+<!-- ── Floating Leaves ─────────────────────────────────── -->
+<div id="leavesContainer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden"></div>
+
+<!-- ── Toast Container ────────────────────────────────── -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- ════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container flex-between">
+
+    <!-- Brand -->
+    <a href="index.html" class="nav-brand" aria-label="YogaSathi Home" style="gap:0.75rem">
+      <img src="assets/images/logo.jpg" alt="YogaSathi Logo" style="height:52px;width:52px;border-radius:50%;object-fit:cover;">
+      <span style="font-weight:800;font-size:1.5rem;letter-spacing:-0.5px;">YogaSathi</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="nav-links desktop-nav">
+      <a href="#benefits" class="nav-link">Benefits</a>
+      <a href="#why"      class="nav-link">Why Us</a>
+      <a href="#about"    class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <div class="theme-toggle-thumb"></div>
+        <span class="sr-only">Toggle dark mode</span>
+      </button>
+      <a href="login.html"  class="btn btn-ghost btn-sm">Login</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Start Free</a>
+    </div>
+
+    <!-- Mobile -->
+    <div class="flex items-center gap-sm mobile-nav">
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <div class="theme-toggle-thumb"></div>
+      </button>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+  <button class="mobile-menu-close" id="closeMenu" aria-label="Close menu">✕</button>
+  <nav class="mobile-menu-links">
+      <a href="#benefits" class="mobile-menu-link">Benefits</a>
+      <a href="#why"      class="mobile-menu-link">Why YogaSathi</a>
+      <a href="#about"    class="mobile-menu-link">About Creator</a>
+      <a href="contact.html" class="mobile-menu-link">Contact Support</a>
+    <a href="login.html"   class="mobile-menu-link">Login</a>
+    <a href="signup.html"  class="mobile-menu-link btn btn-primary" style="text-align:center;margin-top:1rem">Start Free</a>
+  </nav>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════════════ -->
+<section class="hero-section bg-hero" id="home" aria-label="Hero">
+  <div class="blob-wrap">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:2">
+    <div class="hero-content">
+
+      <div class="hero-eyebrow">
+        <span>🌿</span> Free · Beginner Friendly · No Experience Needed
+      </div>
+
+      <h1 class="hero-title">
+        Transform Your Life<br />
+        with Just <span class="text-gradient">15 Minutes</span><br />
+        of Yoga Every Day
+      </h1>
+
+      <p class="hero-subtitle">
+        Simple, calming yoga routines designed specially for beginners,
+        homemakers, elderly people &amp; families. No experience needed —
+        just a mat and 15 minutes of your day.
+      </p>
+
+      <div class="hero-cta">
+        <a href="signup.html" class="btn btn-primary btn-lg" id="heroStartBtn">
+          Start My Journey
+        </a>
+        <a href="login.html"  class="btn btn-ghost btn-lg" id="heroLoginBtn">
+          Login
+        </a>
+      </div>
+
+      <!-- Trust pills -->
+      <div class="hero-stats">
+        <div class="hero-stat-pill">
+          <strong>15 min</strong> daily
+        </div>
+        <div class="hero-stat-pill">
+          <strong>30-day</strong> program
+        </div>
+        <div class="hero-stat-pill">
+          Completely <strong>free</strong>
+        </div>
+        <div class="hero-stat-pill">
+          <strong>Zero</strong> experience needed
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Yoga Figure -->
+  <div class="hero-image-wrap" aria-hidden="true">
+    <div class="hero-figure">
+      <img src="assets/images/hero-logo.jpg" alt="Yoga Sakhi Hero Logo" style="width:100%;max-width:450px;border-radius:50%;box-shadow:var(--shadow-green);object-fit:cover;mix-blend-mode:multiply;">
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="wave-bottom">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill:var(--bg-cream)">
+      <path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     BENEFITS SECTION
+════════════════════════════════════════════════════════ -->
+<section class="section" id="benefits" aria-label="Benefits">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">WHY YOGA</div>
+      <h2 class="section-title">Discover the <span class="text-gradient">Incredible Benefits</span></h2>
+      <p class="section-subtitle">Just 15 minutes of daily yoga can transform your physical and mental wellbeing in ways you'll feel from the very first session.</p>
+    </div>
+
+    <div class="grid-4 stagger-children" style="gap:1.25rem">
+
+      <div class="benefit-card">
+        <span class="benefit-icon">🧘</span>
+        <h3 class="benefit-title">Reduces Stress</h3>
+        <p class="benefit-desc">Yoga activates your parasympathetic nervous system, melting away stress hormones and calming your mind.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">❤️</span>
+        <h3 class="benefit-title">Heart Health</h3>
+        <p class="benefit-desc">Regular practice lowers blood pressure, reduces cholesterol, and strengthens your cardiovascular system.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">🫁</span>
+        <h3 class="benefit-title">Better Breathing</h3>
+        <p class="benefit-desc">Pranayama techniques expand lung capacity and teach you to breathe more efficiently throughout the day.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">🧠</span>
+        <h3 class="benefit-title">Improves Memory</h3>
+        <p class="benefit-desc">Mindful movement and meditation enhance focus, concentration, and cognitive function over time.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">💪</span>
+        <h3 class="benefit-title">Better Flexibility</h3>
+        <p class="benefit-desc">Gentle daily stretching gradually increases your range of motion, reducing aches and improving mobility.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">😴</span>
+        <h3 class="benefit-title">Better Sleep</h3>
+        <p class="benefit-desc">Evening yoga routines signal your body to wind down, improving sleep quality and duration naturally.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">😊</span>
+        <h3 class="benefit-title">Mental Peace</h3>
+        <p class="benefit-desc">The combination of movement, breath, and stillness creates a profound sense of inner calm and contentment.</p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">⚡</span>
+        <h3 class="benefit-title">More Energy</h3>
+        <p class="benefit-desc">Yoga boosts circulation and oxygenates cells, giving you sustained natural energy without caffeine.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     WHY YOGASATHI SECTION
+════════════════════════════════════════════════════════ -->
+<section class="section" id="why" style="background:linear-gradient(135deg,#F1F8E9 0%,var(--bg-cream) 100%);position:relative;overflow:hidden">
+  <div class="wave-top">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill:var(--bg-cream)">
+      <path d="M0,60 C400,0 800,120 1200,60 L1200,0 L0,0 Z"/>
+    </svg>
+  </div>
+
+  <div class="container" style="position:relative;z-index:1">
+    <div class="grid-2" style="gap:4rem;align-items:center">
+
+      <!-- Left: Feature list -->
+      <div class="reveal-left">
+        <div class="section-eyebrow">THE YOGASATHI DIFFERENCE</div>
+        <h2 class="section-title" style="text-align:left">Why <span class="text-gradient">YogaSathi</span> is Different</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem;line-height:1.8">We built YogaSathi specifically for people who've never done yoga before — especially homemakers and seniors who want simple, effective, and safe routines.</p>
+
+        <ul class="feature-list">
+          <li class="feature-item">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>No Experience Needed</strong>
+              <p style="font-size:0.875rem;color:var(--text-muted)">Complete beginner? Perfect. We start from absolute zero.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>Only 15 Minutes Daily</strong>
+              <p style="font-size:0.875rem;color:var(--text-muted)">Fits into any schedule — morning, afternoon, or evening.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>Perfect for Homemakers</strong>
+              <p style="font-size:0.875rem;color:var(--text-muted)">Designed around the reality of busy home life.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>Easy Video Tutorials</strong>
+              <p style="font-size:0.875rem;color:var(--text-muted)">Every pose comes with a clear beginner tutorial video.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>Track Your Progress</strong>
+              <p style="font-size:0.875rem;color:var(--text-muted)">See your streak, calendar, and completion percentage grow.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>Completely Free</strong>
+              <p style="font-size:0.875rem;color:var(--text-muted)">No subscriptions, no hidden fees. 100% free forever.</p>
+            </div>
+          </li>
+          <li class="feature-item">
+            <span class="feature-check">✓</span>
+            <div>
+              <strong>30-Day Structured Program</strong>
+              <p style="font-size:0.875rem;color:var(--text-muted)">A new, thoughtful routine every day for 30 days.</p>
+            </div>
+          </li>
+        </ul>
+
+        <a href="signup.html" class="btn btn-primary mt-lg">🧘 Begin Your 30-Day Journey</a>
+      </div>
+
+      <!-- Right: Feature cards -->
+      <div class="reveal-right">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+
+          <div class="glass-card p-md" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem">📅</div>
+            <div style="font-size:1.8rem;font-weight:800;color:var(--accent)">30</div>
+            <div style="font-size:0.85rem;color:var(--text-muted)">Day Program</div>
+          </div>
+
+          <div class="glass-card p-md" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem">⏱</div>
+            <div style="font-size:1.8rem;font-weight:800;color:var(--accent)">15</div>
+            <div style="font-size:0.85rem;color:var(--text-muted)">Min per Day</div>
+          </div>
+
+          <div class="glass-card p-md" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem">🧘</div>
+            <div style="font-size:1.8rem;font-weight:800;color:var(--accent)">100+</div>
+            <div style="font-size:0.85rem;color:var(--text-muted)">Poses &amp; Videos</div>
+          </div>
+
+          <div class="glass-card p-md" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:0.5rem">🆓</div>
+            <div style="font-size:1.8rem;font-weight:800;color:var(--accent)">100%</div>
+            <div style="font-size:0.85rem;color:var(--text-muted)">Free Forever</div>
+          </div>
+
+        </div>
+
+        <!-- Floating testimonial card -->
+        <div class="card p-md mt-md" style="border-left:4px solid var(--accent)">
+          <p style="font-style:italic;color:var(--text-muted);font-size:0.9rem;line-height:1.7">
+            "I'm a homemaker with three kids and I never thought I could stick to yoga. YogaSathi's 15-minute sessions changed everything for me!"
+          </p>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.75rem">
+            <div class="avatar-placeholder" style="width:40px;height:40px;font-size:1rem">P</div>
+            <div>
+              <p style="font-weight:700;font-size:0.9rem">Priya Sharma</p>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Homemaker, Delhi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wave-bottom">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="fill:var(--bg-cream)">
+      <path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     QUOTE SECTION
+════════════════════════════════════════════════════════ -->
+<section class="quote-section" aria-label="Inspirational quote">
+  <div class="blob-wrap">
+    <div class="blob" style="width:500px;height:500px;background:radial-gradient(circle,rgba(124,179,66,0.15),transparent);top:-200px;right:-100px;animation:blob-float 10s ease-in-out infinite"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:1;text-align:center">
+    <div class="reveal">
+      <div style="font-size:5rem;margin-bottom:1rem;opacity:0.6">🕊️</div>
+      <blockquote class="quote-text">
+        <span class="quote-mark">"</span>Take care of your body. It's the only place you have to live.<span style="font-size:5rem;line-height:0;color:rgba(124,179,66,0.3);font-family:'Playfair Display',serif;vertical-align:-1.5rem">"</span>
+      </blockquote>
+      <p class="quote-author">— Jim Rohn</p>
+    </div>
+    <div class="reveal" style="transition-delay:0.3s;margin-top:3rem">
+      <a href="signup.html" class="btn btn-primary btn-lg" style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,0.3);color:white">
+        🌱 Begin Your Transformation Today
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     ABOUT CREATOR SECTION
+════════════════════════════════════════════════════════ -->
+<section class="section" id="about" aria-label="About the creator">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">THE CREATOR</div>
+      <h2 class="section-title">About <span class="text-gradient">the Creator</span></h2>
+    </div>
+
+    <div class="card" style="max-width:800px;margin:0 auto;overflow:hidden">
+      <div style="display:flex;flex-direction:column;align-items:center;padding:3rem 2rem;text-align:center;gap:1.5rem">
+
+        <!-- Avatar -->
+        <div class="reveal-scale">
+          <img src="assets/images/profile.jpg" alt="Sardar Balwinder Singh" style="
+            width:140px;height:140px;border-radius:50%;
+            object-fit:cover;
+            display:block;
+            border:5px solid white;
+            box-shadow:var(--shadow-green);
+            margin:0 auto;
+          ">
+        </div>
+
+        <div class="reveal">
+          <h3 style="font-size:1.6rem;font-weight:800;margin-bottom:0.25rem">Sardar Balwinder Singh</h3>
+          <p style="color:var(--accent);font-weight:600;margin-bottom:0.5rem">B.Tech Computer Science Engineering</p>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:0.25rem">Kamala Institute of Technology and Science (KITS)</p>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem">Passionate Web Developer | Building technology that improves everyday life</p>
+
+          <p style="color:var(--text-medium);line-height:1.8;max-width:580px;margin:0 auto 2rem">
+            I built YogaSathi because I believe everyone deserves access to wellness tools regardless of their background or experience level. My goal is to make yoga approachable, enjoyable, and part of everyday life for millions of people — especially those who think yoga isn't for them.
+          </p>
+
+          <!-- Social Links -->
+          <div class="about-social">
+            <a href="mailto:balwindersinghsardar@gmail.com" class="btn btn-outline btn-sm" id="emailBtn">
+              📧 Email Me
+            </a>
+            <a href="https://www.linkedin.com/in/sardar-balwinder-singh-00b44427b" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" id="linkedinBtn">
+              💼 LinkedIn
+            </a>
+            <a href="https://github.com/balwinder1321" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" id="githubBtn">
+              🐙 GitHub
+            </a>
+            <a href="tel:+916303248510" class="btn btn-primary btn-sm" id="phoneBtn">
+              📞 Call Me
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CTA SECTION
+════════════════════════════════════════════════════════ -->
+<section class="section" style="background:linear-gradient(135deg,#E8F5E9 0%,#F1F8E9 100%)">
+  <div class="container" style="text-align:center">
+    <div class="reveal">
+      <h2 class="section-title">Ready to <span class="text-gradient">Start Your Journey?</span></h2>
+      <p class="section-subtitle" style="margin-bottom:2.5rem">Join thousands of people who have transformed their lives with just 15 minutes of daily yoga. It's free. It's simple. It's life-changing.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="signup.html" class="btn btn-primary btn-lg" id="ctaSignupBtn">🚀 Create Free Account</a>
+        <a href="login.html"  class="btn btn-outline btn-lg" id="ctaLoginBtn">🔑 Already a Member</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="grid-2" style="gap:3rem;margin-bottom:2rem">
+
+      <div>
+        <div class="footer-brand">
+          <span>🧘</span> YogaSathi
+        </div>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;line-height:1.7;max-width:340px">
+          Simple, effective yoga for beginners, homemakers, and families. Your daily wellness companion.
+        </p>
+      </div>
+
+      <div style="display:flex;gap:3rem;flex-wrap:wrap">
+        <div>
+          <p style="color:white;font-weight:700;margin-bottom:1rem">Quick Links</p>
+          <nav class="footer-nav" style="flex-direction:column;gap:0.6rem">
+            <a href="index.html">🏠 Home</a>
+            <a href="#benefits">✨ Benefits</a>
+            <a href="#about">👤 About</a>
+            <a href="contact.html">📧 Contact</a>
+          </nav>
+        </div>
+        <div>
+          <p style="color:white;font-weight:700;margin-bottom:1rem">Account</p>
+          <nav class="footer-nav" style="flex-direction:column;gap:0.6rem">
+            <a href="signup.html">🚀 Sign Up</a>
+            <a href="login.html">🔑 Login</a>
+            <a href="dashboard.html">🧘 Dashboard</a>
+            <a href="profile.html">👤 Profile</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Made with ❤️ by <strong style="color:rgba(255,255,255,0.8)">Sardar Balwinder Singh</strong></p>
+      <p>© 2024 YogaSathi. All rights reserved.</p>
+      <nav style="display:flex;gap:1rem">
+        <a href="#" style="color:rgba(255,255,255,0.5);font-size:0.8rem">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.5);font-size:0.8rem">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Firebase SDK ─────────────────────────────────────── -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+  // On landing page: redirect logged-in users to dashboard
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      const startBtn = document.getElementById('heroStartBtn');
+      const ctaBtn   = document.getElementById('ctaSignupBtn');
+      if (startBtn) { startBtn.href = 'dashboard.html'; startBtn.textContent = '🧘 Go to Dashboard'; }
+      if (ctaBtn)   { ctaBtn.href   = 'dashboard.html'; ctaBtn.textContent   = '🧘 Open Dashboard'; }
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+
+</body>
+</html>

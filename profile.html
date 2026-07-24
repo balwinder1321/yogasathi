@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="YogaSathi — Your profile and progress overview." />
+  <title>Profile — YogaSathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="app-page">
+
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- ── Sidebar ─────────────────────────────────────────── -->
+<aside class="sidebar" role="navigation" aria-label="App navigation">
+  <div class="sidebar-brand" style="gap:0.75rem">
+    <img src="assets/images/logo.jpg" alt="YogaSathi Logo" style="height:56px;width:56px;border-radius:50%;object-fit:cover;">
+    <span style="font-weight:800;font-size:1.5rem;">YogaSathi</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="sidebar-nav-item"><span class="nav-icon">🏠</span> Dashboard</a>
+    <a href="dashboard.html#today" class="sidebar-nav-item"><span class="nav-icon">🧘</span> Today's Yoga</a>
+    <a href="profile.html"  class="sidebar-nav-item active"><span class="nav-icon">📅</span> Progress</a>
+    <a href="profile.html"  class="sidebar-nav-item"><span class="nav-icon">👤</span> Profile</a>
+    <a href="contact.html"  class="sidebar-nav-item"><span class="nav-icon">📧</span> Contact</a>
+    <a href="index.html"    class="sidebar-nav-item"><span class="nav-icon">🌿</span> Home Page</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
+      <div class="avatar-placeholder" style="width:40px;height:40px;font-size:1rem" data-user-avatar>U</div>
+      <div style="min-width:0">
+        <p style="font-weight:700;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-user-name>Loading...</p>
+        <p style="font-size:0.75rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-user-email></p>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.5rem;align-items:center">
+      <button class="theme-toggle" style="flex-shrink:0" aria-label="Toggle dark mode"><div class="theme-toggle-thumb"></div></button>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm" style="flex:1;justify-content:center">🚪 Logout</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Main Content ────────────────────────────────────── -->
+<main class="app-content" role="main">
+
+  <!-- Header -->
+  <div class="reveal" style="margin-bottom:2rem">
+    <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:0.25rem">👤 My Profile</h1>
+    <p style="color:var(--text-muted)">Track your yoga journey and manage your account.</p>
+  </div>
+
+  <!-- Profile Hero Card -->
+  <div class="card reveal" style="padding:2.5rem;margin-bottom:1.5rem;text-align:center;background:linear-gradient(135deg,#F1F8E9,var(--card-bg))">
+    <div id="profileAvatar" class="avatar-placeholder" style="width:100px;height:100px;font-size:2.5rem;margin:0 auto 1.5rem">U</div>
+    <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:0.25rem" data-user-name>Loading...</h2>
+    <p style="color:var(--text-muted);margin-bottom:0.25rem" data-user-email></p>
+    <p style="color:var(--text-muted);font-size:0.85rem">🗓 Joined: <span id="profileJoined">—</span></p>
+
+    <div style="display:flex;gap:0.75rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="document.getElementById('editProfileSection').scrollIntoView({behavior:'smooth'})">✏️ Edit Profile</button>
+      <button id="logoutBtn2" class="btn btn-outline btn-sm">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="grid-4 stats-grid-4 mb-lg stagger-children">
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-green">✅</div>
+      <div>
+        <div class="stat-value" id="profileDaysCompleted">0</div>
+        <div class="stat-label">Days Completed</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-orange">🔥</div>
+      <div>
+        <div class="stat-value" id="profileStreak">0</div>
+        <div class="stat-label">Current Streak</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-blue">🏆</div>
+      <div>
+        <div class="stat-value" id="profileLongest">0</div>
+        <div class="stat-label">Longest Streak</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-purple">📊</div>
+      <div>
+        <div class="stat-value" id="profilePercent">0%</div>
+        <div class="stat-label">Completion</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress + Weekly Chart -->
+  <div class="grid-2 mb-lg" style="gap:1.5rem;align-items:start">
+
+    <!-- Ring -->
+    <div class="card p-lg reveal" style="text-align:center">
+      <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem">📊 30-Day Progress</h2>
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" width="160" height="160" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="profileGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#AED581" />
+              <stop offset="100%" stop-color="#558B2F" />
+            </linearGradient>
+          </defs>
+          <circle class="progress-ring-track" cx="80" cy="80" r="65" />
+          <circle
+            id="profileProgressFill"
+            cx="80" cy="80" r="65"
+            fill="none"
+            stroke="url(#profileGradient)"
+            stroke-width="10"
+            stroke-linecap="round"
+            stroke-dasharray="408.4"
+            stroke-dashoffset="408.4"
+            style="transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1.2s ease"
+          />
+        </svg>
+        <div class="progress-ring-text">
+          <div style="font-size:2rem;font-weight:800;color:var(--accent)" id="profileProgressPct">0%</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:500">of 30 days</div>
+        </div>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-top:1rem">Every day counts! 🌱</p>
+    </div>
+
+    <!-- Weekly Chart -->
+    <div class="card p-lg reveal" style="transition-delay:0.2s">
+      <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem">📈 Weekly Breakdown</h2>
+      <div id="weeklyChart" style="display:flex;gap:1rem;align-items:flex-end;height:150px">
+        <!-- Rendered by JS -->
+        <div class="skeleton" style="flex:1;height:80px;border-radius:8px"></div>
+        <div class="skeleton" style="flex:1;height:50px;border-radius:8px"></div>
+        <div class="skeleton" style="flex:1;height:100px;border-radius:8px"></div>
+        <div class="skeleton" style="flex:1;height:60px;border-radius:8px"></div>
+        <div class="skeleton" style="flex:1;height:90px;border-radius:8px"></div>
+      </div>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:1rem;text-align:center">Sessions completed per week</p>
+    </div>
+  </div>
+
+  <!-- Total Sessions Card -->
+  <div class="card p-md mb-lg reveal" style="display:flex;align-items:center;gap:1.5rem;background:linear-gradient(135deg,rgba(124,179,66,0.08),rgba(124,179,66,0.02))">
+    <div style="font-size:2.5rem">🧘</div>
+    <div>
+      <p style="font-size:0.85rem;color:var(--text-muted);font-weight:500">Total Sessions Completed</p>
+      <p style="font-size:2rem;font-weight:800;color:var(--accent)" id="profileTotalSessions">0</p>
+    </div>
+    <div style="margin-left:auto">
+      <a href="dashboard.html" class="btn btn-primary btn-sm">▶️ Practice Now</a>
+    </div>
+  </div>
+
+  <!-- Edit Profile Section -->
+  <div class="card p-lg reveal" id="editProfileSection">
+    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem">✏️ Edit Profile</h2>
+    <form id="editProfileForm" style="max-width:500px">
+      <div class="form-group">
+        <label class="form-label" for="editName">Display Name</label>
+        <div class="input-icon-wrap">
+          <span class="icon">🧑</span>
+          <input type="text" id="editName" class="form-input form-input-icon" placeholder="Your name" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+    </form>
+  </div>
+
+  <!-- Motivational Quote -->
+  <div style="margin-top:1.5rem;text-align:center;padding:2rem;background:linear-gradient(135deg,#1A1E16,#2D3748);border-radius:var(--radius-card);color:white">
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem">Daily Reminder</p>
+    <p id="dailyQuote" style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;color:rgba(255,255,255,0.9);line-height:1.6">Loading...</p>
+  </div>
+
+</main>
+
+<!-- ── Bottom Nav (Mobile) ─────────────────────────────── -->
+<nav class="bottom-nav" role="navigation" aria-label="Mobile navigation">
+  <div class="bottom-nav-inner">
+    <a href="dashboard.html" class="bottom-nav-item"><span class="bnav-icon">🏠</span><span>Home</span></a>
+    <a href="dashboard.html#today" class="bottom-nav-item"><span class="bnav-icon">🧘</span><span>Yoga</span></a>
+    <a href="profile.html"  class="bottom-nav-item active"><span class="bnav-icon">📅</span><span>Progress</span></a>
+    <a href="profile.html"  class="bottom-nav-item"><span class="bnav-icon">👤</span><span>Profile</span></a>
+  </div>
+</nav>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/progress.js"></script>
+
+<script>
+  // Wire logout buttons
+  document.getElementById('logoutBtn')?.addEventListener('click', logout);
+  document.getElementById('logoutBtn2')?.addEventListener('click', logout);
+</script>
+</body>
+</html>

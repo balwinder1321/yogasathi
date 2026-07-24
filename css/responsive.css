@@ -1,0 +1,219 @@
+/* ============================================================
+   YogaSathi — Responsive Styles (Mobile-First)
+   ============================================================ */
+
+/* ── Base: Mobile (< 640px) ───────────────────────────────── */
+
+/* Hide desktop nav on mobile */
+.desktop-nav  { display: none; }
+.mobile-nav   { display: block; }
+
+/* Bottom Nav visible on mobile */
+.bottom-nav { display: block; }
+
+/* App layout — no sidebar on mobile */
+.app-layout  { flex-direction: column; }
+.sidebar     { display: none; }
+.app-content {
+  margin-left: 0;
+  padding: 1rem;
+  padding-bottom: 80px; /* space for bottom nav */
+}
+
+/* Hero — stack on mobile */
+.hero-section { align-items: flex-start; padding-top: 6rem; }
+.hero-content { max-width: 100%; padding-bottom: 2rem; }
+.hero-image-wrap { display: none; }
+.hero-cta { gap: 0.75rem; }
+
+/* Grid adjustments */
+.grid-2 { grid-template-columns: 1fr; }
+.grid-3 { grid-template-columns: 1fr; }
+.grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+/* Calendar */
+.calendar-grid { grid-template-columns: repeat(5, 1fr); }
+.day-pill { font-size: 0.7rem; min-width: 30px; min-height: 30px; }
+
+/* Section spacing */
+.section    { padding: 4rem 0; }
+.section-sm { padding: 2rem 0; }
+
+/* Auth card */
+.auth-card  { padding: 1.75rem; }
+
+/* Toast */
+.toast-container { right: 1rem; left: 1rem; bottom: 90px; }
+.toast { min-width: auto; }
+
+/* Quote section */
+.quote-mark { font-size: 5rem; }
+
+/* Footer bottom */
+.footer-bottom { flex-direction: column; text-align: center; }
+.footer-nav    { justify-content: center; }
+
+/* About section */
+.about-grid { flex-direction: column; align-items: center; text-align: center; }
+
+/* Sidebar bottom nav for app pages */
+.app-page .bottom-nav { display: block; }
+
+/* Yoga card thumbnail */
+.yoga-card-thumb,
+.yoga-card-thumb-gradient { height: 160px; }
+
+/* Stat cards — 2 per row on mobile */
+.stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+.stat-card { padding: 1.1rem; }
+.stat-value { font-size: 1.4rem; }
+
+/* Container padding */
+.container { padding: 0 1rem; }
+
+/* Navbar mobile button */
+.nav-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* Mobile menu drawer */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-nav) + 1);
+  background: var(--bg-cream);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  transform: translateX(100%);
+  transition: transform var(--t-normal) var(--ease-smooth);
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+.mobile-menu-close {
+  align-self: flex-end;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: var(--text-dark);
+  background: none;
+  border: none;
+}
+
+.mobile-menu-links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.mobile-menu-link {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+.mobile-menu-link:hover { color: var(--accent); }
+
+/* ── Small Tablet (≥ 480px) ───────────────────────────────── */
+@media (min-width: 480px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .calendar-grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* ── Tablet (≥ 640px) ─────────────────────────────────────── */
+@media (min-width: 640px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .calendar-grid { grid-template-columns: repeat(7, 1fr); }
+
+  .hero-stats { flex-wrap: nowrap; }
+  .container  { padding: 0 1.5rem; }
+
+  .auth-card  { padding: 2.5rem; }
+}
+
+/* ── Large Tablet / Small Desktop (≥ 768px) ───────────────── */
+@media (min-width: 768px) {
+  /* Show sidebar, hide bottom nav for app pages */
+  .app-page .sidebar     { display: flex; }
+  .app-page .bottom-nav  { display: none; }
+  .app-page .app-content { margin-left: 260px; padding: 2rem; padding-bottom: 2rem; }
+
+  /* Desktop nav */
+  .desktop-nav  { display: flex; }
+  .mobile-nav   { display: none; }
+  .nav-hamburger{ display: none; }
+
+  /* Hero layout */
+  .hero-section { padding-top: 5rem; }
+  .hero-image-wrap { display: flex; }
+
+  /* Grids */
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .stats-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .section    { padding: 6rem 0; }
+  .section-sm { padding: 3rem 0; }
+
+  .container { padding: 0 2rem; }
+
+  /* Quote text */
+  .quote-mark { font-size: 8rem; }
+
+  /* About */
+  .about-grid {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+
+  /* Footer bottom */
+  .footer-bottom { flex-direction: row; }
+}
+
+/* ── Desktop (≥ 1024px) ───────────────────────────────────── */
+@media (min-width: 1024px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* Hero */
+  .hero-section { min-height: 100vh; }
+  .hero-image-wrap { width: 45%; }
+
+  /* Yoga cards grid */
+  .yoga-cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Large Desktop (≥ 1280px) ─────────────────────────────── */
+@media (min-width: 1280px) {
+  .container { padding: 0 2rem; max-width: 1200px; }
+  .yoga-cards-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Print ────────────────────────────────────────────────── */
+@media print {
+  .navbar, .sidebar, .bottom-nav, .toast-container { display: none; }
+  .app-content { margin-left: 0; }
+}

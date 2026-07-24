@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="YogaSathi Dashboard — Your daily yoga practice and progress tracker." />
+  <title>Dashboard — YogaSathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="app-page">
+
+<!-- Toast -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Completion Overlay -->
+<div class="completion-overlay" id="completionOverlay" onclick="closeCompletionOverlay()">
+  <div class="completion-card" onclick="event.stopPropagation()">
+    <div style="font-size:4rem;margin-bottom:1rem">🎉</div>
+    <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:0.5rem">Fantastic Work!</h2>
+    <p style="color:var(--text-muted);margin-bottom:1.5rem;line-height:1.7">
+      You've completed today's yoga session! Consistency is the secret to transformation. See you tomorrow! 🧘
+    </p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="closeCompletionOverlay()">🌟 Continue</button>
+      <a href="profile.html" class="btn btn-outline">📊 View Progress</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SIDEBAR (Desktop)
+════════════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar" role="navigation" aria-label="App navigation">
+  <!-- Brand -->
+  <div class="sidebar-brand" style="gap:0.75rem">
+    <img src="assets/images/logo.jpg" alt="YogaSathi Logo" style="height:56px;width:56px;border-radius:50%;object-fit:cover;">
+    <span style="font-weight:800;font-size:1.5rem;">YogaSathi</span>
+  </div>
+
+  <!-- Nav -->
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="sidebar-nav-item active" id="nav-dashboard">
+      <span class="nav-icon">🏠</span> Dashboard
+    </a>
+    <a href="dashboard.html#today" class="sidebar-nav-item" id="nav-today">
+      <span class="nav-icon">🧘</span> Today's Yoga
+    </a>
+    <a href="profile.html" class="sidebar-nav-item" id="nav-progress">
+      <span class="nav-icon">📅</span> Progress
+    </a>
+    <a href="profile.html" class="sidebar-nav-item" id="nav-profile">
+      <span class="nav-icon">👤</span> Profile
+    </a>
+    <a href="contact.html" class="sidebar-nav-item" id="nav-contact">
+      <span class="nav-icon">📧</span> Contact
+    </a>
+    <a href="index.html" class="sidebar-nav-item" id="nav-home">
+      <span class="nav-icon">🌿</span> Home Page
+    </a>
+  </nav>
+
+  <!-- User + Logout -->
+  <div class="sidebar-footer">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
+      <div class="avatar-placeholder" style="width:40px;height:40px;font-size:1rem" data-user-avatar>U</div>
+      <div style="min-width:0">
+        <p style="font-weight:700;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-user-name>Loading...</p>
+        <p style="font-size:0.75rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-user-email></p>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.5rem;align-items:center">
+      <button class="theme-toggle" style="flex-shrink:0" aria-label="Toggle dark mode"><div class="theme-toggle-thumb"></div></button>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" data-logout>🚪 Logout</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════════════ -->
+<main class="app-content" role="main">
+
+  <!-- ── Greeting Card ────────────────────────────────── -->
+  <div class="greeting-card reveal">
+    <div class="today-badge" id="todayBadge">Day 1 of 30</div>
+    <p class="greeting-time" id="greetingTime">Good Morning</p>
+    <h1 class="greeting-name">Hello, <span data-user-name>Yogi</span>! 🙏</h1>
+    <p class="greeting-quote" id="dailyQuote">Loading your daily quote...</p>
+    <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.8rem" id="todayTheme"></span>
+      <span style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.8rem" id="todayDuration"></span>
+    </div>
+  </div>
+
+  <!-- ── Stats Grid ───────────────────────────────────── -->
+  <div class="grid-4 stats-grid-4 mb-lg stagger-children">
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-orange">🔥</div>
+      <div>
+        <div class="stat-value" id="statStreak">0 🔥</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-green">✅</div>
+      <div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Days Completed</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-blue">🏆</div>
+      <div>
+        <div class="stat-value" id="statLongest">0</div>
+        <div class="stat-label">Longest Streak</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-purple">📊</div>
+      <div>
+        <div class="stat-value" id="statPercent">0%</div>
+        <div class="stat-label">Completion</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Progress Ring + Calendar ─────────────────────── -->
+  <div class="grid-2 mb-lg" style="gap:1.5rem;align-items:start">
+
+    <!-- Progress Ring -->
+    <div class="card p-lg reveal" style="text-align:center">
+      <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem">📊 Overall Progress</h2>
+
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" width="160" height="160" viewBox="0 0 160 160" aria-label="Progress ring">
+          <defs>
+            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#AED581" />
+              <stop offset="100%" stop-color="#558B2F" />
+            </linearGradient>
+          </defs>
+          <circle class="progress-ring-track" cx="80" cy="80" r="65" />
+          <circle class="progress-ring-fill"  cx="80" cy="80" r="65"
+            id="progressRingFill"
+            stroke-dasharray="408.4"
+            stroke-dashoffset="408.4"
+          />
+        </svg>
+        <div class="progress-ring-text">
+          <div style="font-size:2rem;font-weight:800;color:var(--accent)" id="progressPct">0%</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);font-weight:500">Complete</div>
+        </div>
+      </div>
+
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-top:1rem">
+        Keep going! You're building a beautiful habit 🌱
+      </p>
+    </div>
+
+    <!-- Calendar -->
+    <div class="card p-lg reveal" style="transition-delay:0.2s">
+      <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem">📅 30-Day Calendar</h2>
+
+      <!-- Day labels -->
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:0.5rem;margin-bottom:0.5rem">
+        <span style="text-align:center;font-size:0.65rem;color:var(--text-muted);font-weight:600">S</span>
+        <span style="text-align:center;font-size:0.65rem;color:var(--text-muted);font-weight:600">M</span>
+        <span style="text-align:center;font-size:0.65rem;color:var(--text-muted);font-weight:600">T</span>
+        <span style="text-align:center;font-size:0.65rem;color:var(--text-muted);font-weight:600">W</span>
+        <span style="text-align:center;font-size:0.65rem;color:var(--text-muted);font-weight:600">T</span>
+        <span style="text-align:center;font-size:0.65rem;color:var(--text-muted);font-weight:600">F</span>
+        <span style="text-align:center;font-size:0.65rem;color:var(--text-muted);font-weight:600">S</span>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid">
+        <!-- Rendered by JS -->
+        <div class="skeleton" style="aspect-ratio:1;border-radius:50%"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:50%"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:50%"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:50%"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:50%"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:50%"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:50%"></div>
+      </div>
+
+      <div style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--text-muted)">
+          <div style="width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-dark))"></div> Completed
+        </div>
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--text-muted)">
+          <div style="width:12px;height:12px;border-radius:50%;border:2px solid var(--accent)"></div> Today
+        </div>
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--text-muted)">
+          <div style="width:12px;height:12px;border-radius:50%;border:2px solid var(--border-light);opacity:0.4"></div> Locked
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Today's Exercises ─────────────────────────────── -->
+  <section id="today" aria-label="Today's yoga exercises">
+    <div class="flex-between mb-md">
+      <h2 style="font-size:1.3rem;font-weight:800">🧘 Today's Practice</h2>
+      <a href="profile.html" style="font-size:0.85rem;color:var(--accent);font-weight:600">View All Progress →</a>
+    </div>
+
+    <div id="exerciseCards" class="yoga-cards-grid" style="display:grid;gap:1.5rem">
+      <!-- Skeletons while loading -->
+      <div class="yoga-card"><div class="skeleton" style="height:200px;border-radius:var(--radius-card) var(--radius-card) 0 0"></div><div class="yoga-card-body"><div class="skeleton" style="height:20px;border-radius:6px;margin-bottom:0.75rem"></div><div class="skeleton" style="height:14px;border-radius:6px;width:60%"></div></div></div>
+      <div class="yoga-card"><div class="skeleton" style="height:200px;border-radius:var(--radius-card) var(--radius-card) 0 0"></div><div class="yoga-card-body"><div class="skeleton" style="height:20px;border-radius:6px;margin-bottom:0.75rem"></div><div class="skeleton" style="height:14px;border-radius:6px;width:60%"></div></div></div>
+      <div class="yoga-card"><div class="skeleton" style="height:200px;border-radius:var(--radius-card) var(--radius-card) 0 0"></div><div class="yoga-card-body"><div class="skeleton" style="height:20px;border-radius:6px;margin-bottom:0.75rem"></div><div class="skeleton" style="height:14px;border-radius:6px;width:60%"></div></div></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ════════════════════════════════════════════════════════
+     BOTTOM NAVIGATION (Mobile)
+════════════════════════════════════════════════════════ -->
+<nav class="bottom-nav" role="navigation" aria-label="Mobile navigation">
+  <div class="bottom-nav-inner">
+    <a href="dashboard.html" class="bottom-nav-item active" id="bnav-home">
+      <span class="bnav-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="dashboard.html#today" class="bottom-nav-item" id="bnav-yoga">
+      <span class="bnav-icon">🧘</span>
+      <span>Yoga</span>
+    </a>
+    <a href="profile.html" class="bottom-nav-item" id="bnav-progress">
+      <span class="bnav-icon">📅</span>
+      <span>Progress</span>
+    </a>
+    <a href="profile.html" class="bottom-nav-item" id="bnav-profile">
+      <span class="bnav-icon">👤</span>
+      <span>Profile</span>
+    </a>
+  </div>
+</nav>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+
+<script>
+  // Logout button
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+</script>
+</body>
+</html>
